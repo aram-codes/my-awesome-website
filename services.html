@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Luxury Glam Studio</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --black: #000000;
+            --overlay: rgba(0, 0, 0, 0.9);
+        }
+
+        /* --- Essential Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--black);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAV SECTION (Home Style + Hover Effect) --- */
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: clamp(12px, 3vw, 30px);
+            margin-bottom: 15px;
+        }
+
+        nav ul li { position: relative; }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: clamp(12px, 1.5vw, 18px);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        /* Gold Line Hover Effect */
+        nav ul a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease-in-out;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        nav ul a:hover::after, nav ul a.active::after {
+            width: 100%;
+        }
+
+        nav ul a:hover, nav ul a.active {
+            color: var(--gold);
+        }
+
+        .heading-nav {
+            color: var(--gold);
+            font-size: clamp(22px, 4vw, 40px);
+            font-family: 'Lucida handwriting', cursive;
+            text-align: center;
+        }
+
+        /* --- 5 IMAGES GALLERY --- */
+        .gallery-section {
+            padding: 40px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* 1st Big Image */
+        .hero-img {
+            width: 100%;
+            height: clamp(250px, 50vh, 550px);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 4 Small Images Grid */
+        .grid-images {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1/1;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- SERVICE CARDS (Text Only) --- */
+        .content-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Lucida handwriting', cursive;
+            color: var(--gold);
+            font-size: clamp(35px, 6vw, 65px);
+            margin-bottom: 40px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px 25px;
+            border-radius: 15px;
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .card h2 {
+            color: var(--gold);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .card .price {
+            display: block;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .book-btn {
+            text-decoration: none;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+
+        /* iPad/Tablet */
+        @media (max-width: 1024px) {
+            .grid-images { grid-template-columns: repeat(2, 1fr); }
+            .cards-container { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .grid-images { grid-template-columns: 1fr; }
+            .cards-container { grid-template-columns: 1fr; }
+        }
+
+        /* Extreme Small (299px Fix) */
+        @media (max-width: 299px) {
+            nav ul { gap: 8px; }
+            nav ul a { font-size: 11px; }
+            .heading-nav { font-size: 20px; }
+            .hero-img { height: 200px; }
+            .card { padding: 20px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="heading-nav">Makeup Artist</div>
+    </nav>
+
+    
+
+        <div class="grid-images">
+            <div class="grid-item"><img src="bridal.jpg" alt="Bridal Glam"></div>
+            <div class="grid-item"><img src="party.jpg" alt="Party Look"></div>
+            <div class="grid-item"><img src="editoril.jpg" alt="Fashion Show"></div>
+            <div class="grid-item"><img src="engage.jpg" alt="Engagement"></div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h1 class="section-title">Luxury Expertise</h1>
+        
+        <div class="cards-container">
+            <div class="card">
+                <h2>Bridal Luxury</h2>
+                <p>Complete transformation with HD or Airbrush makeup, tailored for your big day.</p>
+                <span class="price">₹15,000</span>
+                <a href="contact.html" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <h2>Party Glam</h2>
+                <p>Elegant and glowing look for any special event, reception or evening party.</p>
+                <span class="price">₹5,000</span>
+                <a href="contact.html" class="book-btn">Book Now</a>
+            </div>
+
+            <div class="card">
+                <h2>Editorial</h2>
+                <p>High-fashion makeup for shoots, ramp walks, and commercial advertisements.</p>
+                <span class="price">₹12,000</span>
+                <a href="contact.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

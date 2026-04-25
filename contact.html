@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Luxury Glam Studio</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --black: #000000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- NAV SECTION (Consistent with Home/About) --- */
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: clamp(12px, 3vw, 30px);
+            margin-bottom: 15px;
+        }
+
+        nav ul li { position: relative; }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: clamp(12px, 1.5vw, 18px);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* Gold Hover Effect */
+        nav ul a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease-in-out;
+        }
+
+        nav ul a:hover::after, nav ul a.active::after { width: 100%; }
+        nav ul a:hover, nav ul a.active { color: var(--gold); }
+
+        .heading-nav {
+            color: var(--gold);
+            font-size: clamp(22px, 4vw, 38px);
+            font-family: 'Lucida handwriting', cursive;
+        }
+
+        /* --- CONTACT CONTENT --- */
+        .contact-wrapper {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-header h1 {
+            font-family: 'Lucida handwriting', cursive;
+            color: var(--gold);
+            font-size: clamp(35px, 6vw, 60px);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Contact Info Cards */
+        .info-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .info-box:hover { border-color: var(--gold); transform: translateY(-5px); }
+
+        .info-box h3 { color: var(--gold); margin-bottom: 10px; font-size: 22px; }
+        .info-box p { color: #ccc; font-size: 16px; }
+
+        /* Form Styling */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus { border-color: var(--gold); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: var(--gold); color: black; }
+
+        /* --- RESPONSIVE FIXES --- */
+
+        /* iPad/Tablet */
+        @media (max-width: 1024px) {
+            .contact-container { grid-template-columns: 1fr; }
+        }
+
+        /* Extreme Small (299px) */
+        @media (max-width: 299px) {
+            nav ul { gap: 8px; }
+            nav ul a { font-size: 11px; }
+            .heading-nav { font-size: 20px; }
+            .contact-form { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="heading-nav">Makeup Artist</div>
+    </nav>
+
+    <div class="contact-wrapper">
+        <div class="contact-header">
+            <h1>Get In Touch</h1>
+            <p>Ready for your transformation? Let's connect!</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="info-side">
+                <div class="info-box" style="margin-bottom: 20px;">
+                    <h3>📍 Location</h3>
+                    <p>123 Luxury Studio, Fashion Street, Mumbai</p>
+                </div>
+                <div class="info-box" style="margin-bottom: 20px;">
+                    <h3>📞 Phone</h3>
+                    <p>+91 0000000000</p>
+                </div>
+                <div class="info-box">
+                    <h3>✉️ Email</h3>
+                    <p>glam@studio.com</p>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

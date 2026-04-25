@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Luxury Glam Studio</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--black);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--white);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- NAV SECTION (Home Style with Hover Effects) --- */
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 5%;
+            background: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: clamp(12px, 3vw, 30px);
+            margin-bottom: 15px;
+        }
+
+        nav ul li { position: relative; }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: clamp(12px, 1.5vw, 18px);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        /* Gold Underline Hover Effect */
+        nav ul a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease-in-out;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        nav ul a:hover::after, nav ul a.active::after {
+            width: 100%;
+        }
+
+        nav ul a:hover, nav ul a.active {
+            color: var(--gold);
+        }
+
+        .heading-nav {
+            color: var(--gold);
+            font-size: clamp(22px, 4vw, 38px);
+            font-family: 'Lucida handwriting', cursive;
+            text-align: center;
+        }
+
+        /* --- ABOUT CONTENT SECTION --- */
+        .about-wrapper {
+            padding: 60px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .about-container {
+            display: flex;
+            flex-direction: column; /* Mobile Default */
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* About Image Style */
+        .about-img-box {
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--gold);
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .about-img-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* About Text Style */
+        .about-text {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .about-text h1 {
+            font-family: 'Lucida handwriting', cursive;
+            color: var(--gold);
+            font-size: clamp(35px, 6vw, 65px);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: clamp(16px, 2vw, 20px);
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+
+        /* Laptop & PC (Side by Side) */
+        @media (min-width: 1025px) {
+            .about-container {
+                flex-direction: row;
+                text-align: left;
+                gap: 80px;
+            }
+            .about-text {
+                text-align: left;
+            }
+        }
+
+        /* iPad & Tablets */
+        @media (max-width: 1024px) {
+            .about-text p {
+                font-size: 20px; /* Thoda bada font iPad ke liye */
+            }
+        }
+
+        /* Extreme Small (299px Fix) */
+        @media (max-width: 299px) {
+            nav ul { gap: 8px; }
+            nav ul a { font-size: 11px; }
+            .heading-nav { font-size: 20px; }
+            .about-text h1 { font-size: 32px; }
+            .about-img-box { padding: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="heading-nav">Makeup Artist</div>
+    </nav>
+
+    <div class="about-wrapper">
+        <div class="about-container">
+            <div class="about-img-box">
+                <img src="artistt.jpeg" alt="The Artist">
+            </div>
+
+            <div class="about-text">
+                <h1>I am [Your Name]</h1>
+                <p>
+                    With over 7 years of experience in the beauty industry, I specialize in creating 
+                    flawless, luxury transformations that enhance your natural radiance. 
+                    From high-profile bridal glam to editorial fashion, my goal is to make every 
+                    client feel like the most beautiful version of themselves.
+                </p>
+                <p>
+                    Every face is a unique canvas, and I use only premium, world-class products 
+                    to ensure a long-lasting, celebrity-like finish.
+                </p>
+                <a href="services.html" style="display:inline-block; text-decoration: none; color: var(--gold); border: 1px solid var(--gold); padding: 12px 30px; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; transition: 0.3s;">View My Work</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
